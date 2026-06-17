@@ -1,6 +1,13 @@
 import Divider from "./utils/Divider.tsx";
+import {FcGoogle} from "react-icons/fc";
+import {FaXTwitter} from "react-icons/fa6";
+import {useState} from "react";
+import {Eye, EyeOff} from "lucide-react";
 
 const Registration = () => {
+
+    const [showPassword, setShowPassword] = useState(false);
+
     return (
         <main className="flex flex-row mx-auto border-2 w-[65%] rounded-xl">
             <article className="w-1/2 p-10">
@@ -37,8 +44,23 @@ const Registration = () => {
                         <label htmlFor="password">
                             Jelszó
                         </label>
-                        <input name="password" id="password" type="password" placeholder="**********" required
-                               className="p-2 rounded-lg border-2 w-full"/>
+                        <div className={"relative w-full"}>
+                            <input name="password" id="password" type={showPassword ? 'text' : "password"}
+                                   placeholder="**********" required
+                                   className="p-2 rounded-lg border-2 w-full"/>
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            >
+                                {showPassword ? (
+                                    <EyeOff className="h-5 w-5" aria-hidden="true"/>
+                                ) : (
+                                    <Eye className="h-5 w-5" aria-hidden="true"/>
+                                )}
+                            </button>
+                        </div>
                     </div>
                     <div className="flex min-w-0 flex-1 flex-row-reverse items-center justify-center gap-3 mt-4">
                         <label htmlFor="terms">
@@ -59,10 +81,12 @@ const Registration = () => {
                     <footer className="flex flex-row w-full gap-4">
                         <button type="button"
                                 className="min-w-0 flex-1 bg-gray-100 hover:bg-gray-200 rounded-xl px-2 py-3 text-md flex flex-row items-center justify-center">
+                            <FcGoogle className={"w-6 h-6 mx-4"}/>
                             Google fiókkal
                         </button>
                         <button type="button"
                                 className="min-w-0 flex-1 bg-gray-100 hover:bg-gray-200 rounded-xl px-2 py-3 text-md flex flex-row items-center justify-center">
+                            <FaXTwitter className={"w-6 h-6 mx-4"}/>
                             X fiókkal
                         </button>
                     </footer>
