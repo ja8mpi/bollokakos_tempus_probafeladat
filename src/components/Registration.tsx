@@ -1,3 +1,5 @@
+import Divider from "./utils/Divider.tsx";
+
 const Registration = () => {
     return (
         <main className="flex flex-row mx-auto border-2 w-[65%] rounded-xl">
@@ -51,6 +53,9 @@ const Registration = () => {
                     <div>
                         Már van fiókja? <a href="/login" className="text-tempus-blue">Bejelentkezés</a>
                     </div>
+
+                    <Divider text={"Vagy"}/>
+
                     <footer className="flex flex-row w-full gap-4">
                         <button type="button"
                                 className="min-w-0 flex-1 bg-gray-100 hover:bg-gray-200 rounded-xl px-2 py-3 text-md flex flex-row items-center justify-center">
